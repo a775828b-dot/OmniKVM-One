@@ -1,0 +1,36 @@
+Designator,Description,X_mm,Y_mm,Rotation_deg,Side,Layer_Note
+J_HOST_USBC,Host A USB 3.0 Type-C (24P),20.0,54.0,180,Top,Host A rear edge (Power + 5Gbps + 1-Click Flash)
+D1,PWR LED (Green),38.0,54.5,0,Top,Status LED array
+D2,VID/MS2130 LED (Cyan),43.0,54.5,0,Top,Status LED array
+D3,ATX Power LED (Blue),48.0,54.5,0,Top,Status LED array
+D4,NET Share LED (Purple),53.0,54.5,0,Top,Status LED array
+SW_BOOT,BOOT / Mode Tactile Button,62.0,54.0,180,Top,Host A rear edge
+SW_RST,ESP32-S3 Reset Button,68.0,54.0,180,Top,Host A rear edge
+J_HDMI_IN,Target B HDMI-A 19P SMD (C138388),14.0,3.5,0,Top,Target B front edge (Direct 100-ohm TMDS to MS2130)
+J_TGT_USBC,Target B USB 2.0 Type-C (16P),31.5,2.0,0,Top,Target B front edge (Direct ESP32-S3 USB-OTG HID)
+J_ATX_6P,ATX 2x3P Right-Angle DuPont Header,46.5,4.5,0,Top,Target B front edge (PWR_SW / RST_SW / PWR_LED)
+J_RJ45,HR911105A RJ45 Magnetic Jack,64.5,7.5,0,Top,Target B front edge (A->B Shared Ethernet & PXE)
+U_PWR_IN,SY6280AAC 5V Soft-Start Load Switch,10.5,48.0,0,Top,Close to Host USB-C VBUS
+U_LDO_3V3,ME6211C33M5G Main 3.3V LDO,30.0,48.5,0,Top,3V3_SYS for ESP32-S3 / CH340C / W25Q16
+U_HUB3,VL817-Q7 USB 3.0 4-Port Hub,22.0,39.0,0,Top,Short 90-ohm SS pairs to Host USB-C & MS2130
+Y_HUB,25MHz Crystal for VL817,30.5,42.5,0,Top,Close to VL817 XI/XO
+U_VIDEO,MS2130 USB 3.0 HDMI Capture IC (C5905137),16.0,21.0,0,Top,Direct 100-ohm TMDS from J_HDMI_IN + 90-ohm USB3 to VL817
+Y_MS,24MHz Crystal for MS2130 (C70590),7.5,22.5,0,Top,Close to MS2130 XTIN/XTOUT
+U_ESD_H1,ESD5304D HDMI ESD #1 (C153722),11.0,11.0,0,Top,Flow-through on TMDS D0/CLK
+U_ESD_H2,ESD5304D HDMI ESD #2 (C153722),17.0,11.0,0,Top,Flow-through on TMDS D1/D2
+Q_MS_PWR,AO3401A MS2130 Power Switch,8.0,36.0,0,Top,Cuts MS2130 power during ESP32 SPI Flash programming
+U_MS_1V1,SY8089AAAC 1.1V Core Buck (C78988),8.0,30.0,0,Top,High-efficiency 1.1V core rail for MS2130
+U_MS_3V3,ME6211C33M5G MS2130 3.3V LDO,13.5,31.0,0,Top,Isolated 3.3V rail for MS2130
+U_MS_2V5,ME6211C25M5G MS2130 2.5V LDO,6.5,16.0,0,Top,Isolated 2.5V analog rail for MS2130
+U_MS_FLASH,W25Q16JVSSIQ SPI Flash (C131025),29.5,24.0,0,Top,MS2130 Firmware Flash (Auto-flashed by ESP32-S3!)
+U_SPI_MUX,SN74CBTLV3257DR SPI Bus Switch (C10012),37.0,26.0,0,Top,Isolates W25Q16 between MS2130 & ESP32-S3 SPI
+U_UART,CH340C USB-to-UART (Built-in XTAL),41.5,43.0,0,Top,1-Click ESP32-S3 Auto-Flash + 115200/921600 Control
+Q_DTR,SS8050 Auto-Flash Transistor 1,48.5,46.0,0,Top,ESP32-S3 auto-download circuit
+Q_RTS,SS8050 Auto-Flash Transistor 2,48.5,41.5,0,Top,ESP32-S3 auto-download circuit
+U_MCU,ESP32-S3-WROOM-1-N16R8 (C5237305),65.0,38.0,90,Top,Antenna overhanging right edge with 4-layer keepout
+U_ISO_PWR,CY212S PhotoMOS Relay (ATX PWR),43.0,15.0,0,Top,Non-polarized ATX Power Button
+U_ISO_RST,CY212S PhotoMOS Relay (ATX RST),49.0,15.0,0,Top,Non-polarized ATX Reset Button
+U_ISO_LED,EL357N Optocoupler (PWR_LED),53.5,20.5,0,Top,Senses Target Motherboard Power LED
+Q_NET_EN,AO3401A P-MOSFET (Net Switch),55.5,29.0,0,Top,Cuts 5V to RTL8152B when disabled (0mA)
+U_ETH,RTL8152B-VB-CG 100M Ethernet (C50656),64.5,23.5,0,Top,Close to HR911105A RJ45 jack
+Y_ETH,25MHz Crystal for RTL8152B,72.0,23.5,0,Top,Close to RTL8152B XTAL pins

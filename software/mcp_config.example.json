@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "omnikvm-one": {
+      "command": "python",
+      "args": [
+        "<PATH_TO_OMNIKVM>/software/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

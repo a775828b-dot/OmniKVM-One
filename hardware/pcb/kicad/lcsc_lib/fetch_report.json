@@ -1,0 +1,402 @@
+{
+  "C5905137": {
+    "comment": "MS2130",
+    "designator": "U_VIDEO",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "[WARNING] No 3D model available for this component",
+      "[WARNING] No 3D model available for ID: C5905137"
+    ]
+  },
+  "C131025": {
+    "comment": "W25Q16JVSSIQ",
+    "designator": "U_MS_FLASH",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOIC-8_L5.3-W5.3-H1.9-LS7.9-P1.27.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOIC-8_L5.3-W5.3-H1.9-LS7.9-P1.27.step"
+    ]
+  },
+  "C10012": {
+    "comment": "SN74CBTLV3257DR",
+    "designator": "U_SPI_MUX",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOIC-16_L9.9-W3.9-H1.8-LS6.0-P1.27.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOIC-16_L9.9-W3.9-H1.8-LS6.0-P1.27.step"
+    ]
+  },
+  "C209756": {
+    "comment": "VL817-Q7(B0)",
+    "designator": "U_HUB3",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\QFN-76_L9.0-W9.0-H0.9-P0.40-BL-EP.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\QFN-76_L9.0-W9.0-H0.9-P0.40-BL-EP.step"
+    ]
+  },
+  "C2913202": {
+    "comment": "ESP32-S3-WROOM-1-N16R8",
+    "designator": "U_MCU",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\WIRELM-SMD_ESP32-S3-WROOM-1.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\WIRELM-SMD_ESP32-S3-WROOM-1.step"
+    ]
+  },
+  "C84681": {
+    "comment": "CH340C",
+    "designator": "U_UART",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOP-16_L9.9-W3.9-H1.5-LS6.0-P1.27.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOP-16_L9.9-W3.9-H1.5-LS6.0-P1.27.step"
+    ]
+  },
+  "C50656": {
+    "comment": "RTL8152B-VB-CG",
+    "designator": "U_ETH",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\QFN-24_L4.0-W4.0-H0.9-P0.50.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\QFN-24_L4.0-W4.0-H0.9-P0.50.step"
+    ]
+  },
+  "C135547": {
+    "comment": "EL357N(B)(TA)-G",
+    "designator": "U_ISO_LED",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\TO-3P_L15.5-W4.6-H21.1-P5.65-T.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\TO-3P_L15.5-W4.6-H21.1-P5.65-T.step"
+    ]
+  },
+  "C134015": {
+    "comment": "SY6280AAC",
+    "designator": "U_PWR_IN",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\TSSOP-16_L5.0-W4.4-H1.0-LS6.4-P0.65.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\TSSOP-16_L5.0-W4.4-H1.0-LS6.4-P0.65.step"
+    ]
+  },
+  "C78988": {
+    "comment": "SY8089AAAC",
+    "designator": "U_MS_1V1",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.step"
+    ]
+  },
+  "C82942": {
+    "comment": "ME6211C33M5G-N",
+    "designator": "U_LDO_3V3 U_MS_3V3",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.step"
+    ]
+  },
+  "C545580": {
+    "comment": "XC6206P252MR",
+    "designator": "U_MS_2V5",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-3L_L2.9-W1.6-H1.1-LS2.8-P0.95.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-3L_L2.9-W1.6-H1.1-LS2.8-P0.95.step"
+    ]
+  },
+  "C15127": {
+    "comment": "AO3401A",
+    "designator": "Q_NET_EN Q_MS_PWR",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95.step"
+    ]
+  },
+  "C2324": {
+    "comment": "SS8050",
+    "designator": "Q_DTR Q_RTS",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\CONN-TH_2P-P1.25_WAFER-MX1.25-2PZZ.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\CONN-TH_2P-P1.25_WAFER-MX1.25-2PZZ.step"
+    ]
+  },
+  "C153722": {
+    "comment": "ESD5304D-10/TR",
+    "designator": "U_ESD_H1 U_ESD_H2",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\UDFN-10_L2.5-W1.0-H0.6-P0.50.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\UDFN-10_L2.5-W1.0-H0.6-P0.50.step"
+    ]
+  },
+  "C7519": {
+    "comment": "USBLC6-2SC6",
+    "designator": "U_ESD1 U_ESD2",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95.step"
+    ]
+  },
+  "C85517": {
+    "comment": "SRV05-4",
+    "designator": "U_ESD_SS1",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C85517"
+    ]
+  },
+  "C138388": {
+    "comment": "HDMI-001 19P SMD",
+    "designator": "J_HDMI_IN",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C138388"
+    ]
+  },
+  "C5156605": {
+    "comment": "TYPE-C 24P USB3.1",
+    "designator": "J_HOST_USBC",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C5156605"
+    ]
+  },
+  "C924610": {
+    "comment": "TYPE-C-31-M-12",
+    "designator": "J_TGT_USBC",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C924610"
+    ]
+  },
+  "C12074": {
+    "comment": "HR911105A",
+    "designator": "J_RJ45",
+    "ok": true,
+    "has_3d": true,
+    "tail": [
+      "       3D model path (wrl): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\RJ45-TH_HR911105A.wrl",
+      "       3D model path (step): hardware\\pcb\\kicad\\lcsc_lib\\omnikvm_lcsc.3dshapes\\RJ45-TH_HR911105A.step"
+    ]
+  },
+  "C124380": {
+    "comment": "Header 2x3P 2.54mm Right-Angle",
+    "designator": "J_ATX_6P",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C124380"
+    ]
+  },
+  "C318884": {
+    "comment": "Tactile Switch Side-Mount 4.5mm",
+    "designator": "SW_BOOT SW_RST",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C318884"
+    ]
+  },
+  "C70590": {
+    "comment": "24MHz 12pF 3225 Crystal",
+    "designator": "Y_MS",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C70590"
+    ]
+  },
+  "C9006": {
+    "comment": "25MHz 12pF 3225 Crystal",
+    "designator": "Y_HUB Y_ETH",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C9006"
+    ]
+  },
+  "C167220": {
+    "comment": "2.2uH 2.5A 3015 Inductor",
+    "designator": "L_BUCK",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C167220"
+    ]
+  },
+  "C1017": {
+    "comment": "Ferrite Bead 600R@100MHz 0603",
+    "designator": "FB1 FB2 FB3",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C1017"
+    ]
+  },
+  "C23186": {
+    "comment": "5.1k 1% 0603",
+    "designator": "R_CC1..R_CC4",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C23186"
+    ]
+  },
+  "C25804": {
+    "comment": "10k 1% 0603",
+    "designator": "R_PU1..R_PU8 R_DIV1 R_FB2",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C25804"
+    ]
+  },
+  "C23232": {
+    "comment": "8.2k 1% 0603",
+    "designator": "R_FB1",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C23232"
+    ]
+  },
+  "C25879": {
+    "comment": "20k 1% 0603",
+    "designator": "R_DIV2",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C25879"
+    ]
+  },
+  "C23212": {
+    "comment": "6.8k 1% 0603",
+    "designator": "R_ILIM",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C23212"
+    ]
+  },
+  "C21190": {
+    "comment": "1k 1% 0603",
+    "designator": "R_LED1..R_LED4 R_ISO1..R_ISO3",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C21190"
+    ]
+  },
+  "C1525": {
+    "comment": "0.1uF 16V X7R 0402",
+    "designator": "C_AC1..C_AC4",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C1525"
+    ]
+  },
+  "C14663": {
+    "comment": "0.1uF 25V X7R 0603",
+    "designator": "C_DEC1..C_DEC24",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C14663"
+    ]
+  },
+  "C15849": {
+    "comment": "1uF 16V X7R 0603",
+    "designator": "C_EN",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C15849"
+    ]
+  },
+  "C15850": {
+    "comment": "10uF 16V X5R 0805",
+    "designator": "C_BULK1..C_BULK8",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C15850"
+    ]
+  },
+  "C45783": {
+    "comment": "22uF 10V X5R 0805",
+    "designator": "C_ESP_BULK C_BUCK_OUT",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C45783"
+    ]
+  },
+  "C1647": {
+    "comment": "18pF 50V NP0 0603",
+    "designator": "C_X1..C_X6",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C1647"
+    ]
+  },
+  "C72043": {
+    "comment": "LED 0603 Green/Cyan/Blue/Purple",
+    "designator": "D1 D2 D3 D4",
+    "ok": false,
+    "has_3d": false,
+    "tail": [
+      "[ERROR] API request failed: HTTP Error 403: Forbidden",
+      "[ERROR] Failed to fetch data from EasyEDA API for part C72043"
+    ]
+  }
+}

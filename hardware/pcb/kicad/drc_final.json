@@ -1,0 +1,1228 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-29T23:21:27+0800",
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "omnikvm_b.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 100.0
+                    },
+                    "uuid": "d5934be6-348b-4546-8c8e-6af0df34e7c6"
+                },
+                {
+                    "description": "H4 的参考字段",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 99.55
+                    },
+                    "uuid": "ce6fd10f-57fd-4e47-95c4-47aeab5085c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 100.0
+                    },
+                    "uuid": "d5934be6-348b-4546-8c8e-6af0df34e7c6"
+                },
+                {
+                    "description": "H3 的参考字段",
+                    "pos": {
+                        "x": 160.8,
+                        "y": 99.55
+                    },
+                    "uuid": "449058b8-9d30-4aa7-a397-37cec68040d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 106.7,
+                        "y": 147.8
+                    },
+                    "uuid": "af33e2d9-3b52-40ee-bf11-10ef7f0dbd21"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 110.5,
+                        "y": 144.42
+                    },
+                    "uuid": "05a8101c-d732-48ad-baf4-9bb2f20ee478"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 147.92
+                    },
+                    "uuid": "1745b976-1352-4175-a9ff-87208510d9f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 117.0,
+                        "y": 147.92
+                    },
+                    "uuid": "5535696d-604b-49dc-adce-d60bbf7b7c83"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 144.42
+                    },
+                    "uuid": "0e00dbec-8f2d-453b-b29d-413dcb32c0e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_HDMI_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 122.3,
+                        "y": 150.3
+                    },
+                    "uuid": "7ac5c9ef-9945-445a-8a15-8114bca3b1d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "af5133eb-42d5-4956-a260-43aac17aa96e"
+                },
+                {
+                    "description": "U_MS_3V3 的参考字段",
+                    "pos": {
+                        "x": 99.7,
+                        "y": 130.6
+                    },
+                    "uuid": "1747ec14-f90f-4c8f-b22b-ae01f2779924"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_TGT_USBC 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 128.8,
+                        "y": 147.2
+                    },
+                    "uuid": "0d0d8c25-af74-46eb-b161-b612d430b86c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被板边截断的丝印 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Edge.Cuts 上的 线段",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "f866a85a-1773-4597-9738-d6bb32efd15e"
+                },
+                {
+                    "description": "J_TGT_USBC 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 138.2,
+                        "y": 147.2
+                    },
+                    "uuid": "c50c4b87-a292-4f0f-a28d-2fb563af9794"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "F.Silkscreen 上的 PCB 文本 'HOST USB3/ISP'",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 101.2
+                    },
+                    "uuid": "cb7fe553-4e40-4c16-b7b7-868f6c3051ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_MS_2V5 的参考字段",
+                    "pos": {
+                        "x": 104.2,
+                        "y": 134.25
+                    },
+                    "uuid": "5739bf4a-5de8-4022-9129-0758ea613db7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "J_HDMI_IN 的参考字段",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 135.42
+                    },
+                    "uuid": "54c25ebf-9018-4e7c-8c03-4ee048d7b204"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "J_HDMI_IN 的 圆形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 121.9,
+                        "y": 139.1
+                    },
+                    "uuid": "67b29030-8e7b-40e6-96fa-0b1bdcd39454"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_VIDEO 的参考字段",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 121.593
+                    },
+                    "uuid": "69a432d0-2afe-4a11-a12e-67ef094e7cfd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_VIDEO 的 圆形, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 113.35,
+                        "y": 126.25
+                    },
+                    "uuid": "90e74737-1a4f-40d6-8183-8bc40b3f4812"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_ESD_H2 的参考字段",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 131.985
+                    },
+                    "uuid": "fa71353a-40e2-46bc-b655-ac99118a8a81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_LDO_3V3 的参考字段",
+                    "pos": {
+                        "x": 132.3,
+                        "y": 110.2
+                    },
+                    "uuid": "820e61d2-1c29-4700-b4b5-baa6b0a5dd77"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_ESD2 的参考字段",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 129.851
+                    },
+                    "uuid": "e94f4f43-94f8-4739-bee5-304e9e88abf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_MS_1V1 的参考字段",
+                    "pos": {
+                        "x": 104.6,
+                        "y": 118.646
+                    },
+                    "uuid": "74688e1d-cdad-465d-a5f7-3a14c3f33ccb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "Y_HUB 的参考字段",
+                    "pos": {
+                        "x": 128.0,
+                        "y": 113.75
+                    },
+                    "uuid": "acf368f5-ae5b-466b-af67-31047a00b18e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 120.669999
+                    },
+                    "uuid": "68c6b854-c685-4680-8669-1186d129d3e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_ESD1 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 103.651
+                    },
+                    "uuid": "03240f8a-d26c-4451-8662-d94442231565"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_ESD_H1 的参考字段",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 131.985
+                    },
+                    "uuid": "eb7da8c9-07d0-4868-8a85-69dbe7514096"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "Y_MS 的参考字段",
+                    "pos": {
+                        "x": 133.35,
+                        "y": 129.6
+                    },
+                    "uuid": "7dcd1976-b3c9-406a-8fdb-3ab53675296f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_HUB3 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 112.6
+                    },
+                    "uuid": "7ba5b525-4f87-4780-8fc8-1481aa39463d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "U_HUB_1V2 的参考字段",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 107.846
+                    },
+                    "uuid": "3cd876a8-ac44-46e3-bcd1-07a8f70c7727"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "被阻焊层截断的丝印",
+            "items": [
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_MS_2V5 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 105.08,
+                        "y": 140.74
+                    },
+                    "uuid": "185bc7de-6533-480c-9744-11bb4119afdb"
+                },
+                {
+                    "description": "H1 的参考字段",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 141.15
+                    },
+                    "uuid": "2817fe16-051d-4ca3-9c91-16b45a0d0f78"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0756 mm)",
+            "items": [
+                {
+                    "description": "H1 的参考字段",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 141.15
+                    },
+                    "uuid": "2817fe16-051d-4ca3-9c91-16b45a0d0f78"
+                },
+                {
+                    "description": "U_MS_2V5 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 103.32,
+                        "y": 140.74
+                    },
+                    "uuid": "b1ffd8b5-6270-4c4f-a0b4-5ff3e3691d08"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_ESD_H1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 113.33,
+                        "y": 136.98
+                    },
+                    "uuid": "2960abe0-7df5-466a-bba7-b579dbeb4c0b"
+                },
+                {
+                    "description": "J_HDMI_IN 的参考字段",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 135.42
+                    },
+                    "uuid": "54c25ebf-9018-4e7c-8c03-4ee048d7b204"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "J_HDMI_IN 的参考字段",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 135.42
+                    },
+                    "uuid": "54c25ebf-9018-4e7c-8c03-4ee048d7b204"
+                },
+                {
+                    "description": "U_ESD_H2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 116.17,
+                        "y": 136.98
+                    },
+                    "uuid": "c5334b81-2567-4ccd-8864-30819d842d3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_BUCK_OUT 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 109.538748,
+                        "y": 131.464999
+                    },
+                    "uuid": "c94ca50b-ebf1-4e62-94c5-9fbeed47caa9"
+                },
+                {
+                    "description": "U_ESD_H1 的参考字段",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 131.985
+                    },
+                    "uuid": "eb7da8c9-07d0-4868-8a85-69dbe7514096"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0219 mm)",
+            "items": [
+                {
+                    "description": "U_ESD_H1 的参考字段",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 131.985
+                    },
+                    "uuid": "eb7da8c9-07d0-4868-8a85-69dbe7514096"
+                },
+                {
+                    "description": "U_ESD_H2 的参考字段",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 131.985
+                    },
+                    "uuid": "fa71353a-40e2-46bc-b655-ac99118a8a81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_DEC_M3 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 113.11,
+                        "y": 132.340579
+                    },
+                    "uuid": "48501572-2dda-434a-806d-18287cef07d1"
+                },
+                {
+                    "description": "U_ESD_H1 的参考字段",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 131.985
+                    },
+                    "uuid": "eb7da8c9-07d0-4868-8a85-69dbe7514096"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_DEC_M3 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 112.09,
+                        "y": 132.340579
+                    },
+                    "uuid": "7ba52d95-8f34-4af0-b5b3-89a9c8b5398d"
+                },
+                {
+                    "description": "U_ESD_H1 的参考字段",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 131.985
+                    },
+                    "uuid": "eb7da8c9-07d0-4868-8a85-69dbe7514096"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0790 mm)",
+            "items": [
+                {
+                    "description": "U_ESD2 的参考字段",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 129.851
+                    },
+                    "uuid": "e94f4f43-94f8-4739-bee5-304e9e88abf3"
+                },
+                {
+                    "description": "U_MS_FLASH 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.44,
+                        "y": 130.379999
+                    },
+                    "uuid": "fd3009be-0af3-4ad1-b971-5b13cdc0dac9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0517 mm)",
+            "items": [
+                {
+                    "description": "Y_MS 的参考字段",
+                    "pos": {
+                        "x": 133.35,
+                        "y": 129.6
+                    },
+                    "uuid": "7dcd1976-b3c9-406a-8fdb-3ab53675296f"
+                },
+                {
+                    "description": "U_ESD2 的参考字段",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 129.851
+                    },
+                    "uuid": "e94f4f43-94f8-4739-bee5-304e9e88abf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0379 mm)",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.44,
+                        "y": 126.019999
+                    },
+                    "uuid": "03cf6c19-b738-43b7-9a5b-34c8586395e1"
+                },
+                {
+                    "description": "U_ESD2 的参考字段",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 129.851
+                    },
+                    "uuid": "e94f4f43-94f8-4739-bee5-304e9e88abf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.44,
+                        "y": 126.019999
+                    },
+                    "uuid": "03cf6c19-b738-43b7-9a5b-34c8586395e1"
+                },
+                {
+                    "description": "Y_MS 的参考字段",
+                    "pos": {
+                        "x": 133.35,
+                        "y": 129.6
+                    },
+                    "uuid": "7dcd1976-b3c9-406a-8fdb-3ab53675296f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0060 mm)",
+            "items": [
+                {
+                    "description": "Y_MS 的参考字段",
+                    "pos": {
+                        "x": 133.35,
+                        "y": 129.6
+                    },
+                    "uuid": "7dcd1976-b3c9-406a-8fdb-3ab53675296f"
+                },
+                {
+                    "description": "U_MS_FLASH 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.44,
+                        "y": 130.379999
+                    },
+                    "uuid": "fd3009be-0af3-4ad1-b971-5b13cdc0dac9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0987 mm)",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 120.669999
+                    },
+                    "uuid": "68c6b854-c685-4680-8669-1186d129d3e8"
+                },
+                {
+                    "description": "R_HUB_REXT 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 129.162742,
+                        "y": 120.6775
+                    },
+                    "uuid": "73687e36-c497-4476-a59e-1badeab151f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0916 mm)",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 120.669999
+                    },
+                    "uuid": "68c6b854-c685-4680-8669-1186d129d3e8"
+                },
+                {
+                    "description": "R_HUB_OC 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 132.162742,
+                        "y": 121.2775
+                    },
+                    "uuid": "e4b70838-72c7-4218-89f5-95dc4ee002a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0094 mm)",
+            "items": [
+                {
+                    "description": "U_MS_FLASH 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 120.669999
+                    },
+                    "uuid": "68c6b854-c685-4680-8669-1186d129d3e8"
+                },
+                {
+                    "description": "C_HUB_RST 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 132.25942,
+                        "y": 120.11
+                    },
+                    "uuid": "d7f70d55-7d9c-4a4e-9f29-f840650de7e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0796 mm)",
+            "items": [
+                {
+                    "description": "R_HFB1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 104.362742,
+                        "y": 119.3225
+                    },
+                    "uuid": "10284979-db13-4188-84b2-ec430d0c859b"
+                },
+                {
+                    "description": "U_MS_1V1 的参考字段",
+                    "pos": {
+                        "x": 104.6,
+                        "y": 118.646
+                    },
+                    "uuid": "74688e1d-cdad-465d-a5f7-3a14c3f33ccb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0785 mm)",
+            "items": [
+                {
+                    "description": "R_HFB1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 104.362742,
+                        "y": 118.2775
+                    },
+                    "uuid": "671e3987-d452-4d1f-a7e3-f17935fb3e86"
+                },
+                {
+                    "description": "U_MS_1V1 的参考字段",
+                    "pos": {
+                        "x": 104.6,
+                        "y": 118.646
+                    },
+                    "uuid": "74688e1d-cdad-465d-a5f7-3a14c3f33ccb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_ESD1 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 103.651
+                    },
+                    "uuid": "03240f8a-d26c-4451-8662-d94442231565"
+                },
+                {
+                    "description": "R_LED1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 130.162742,
+                        "y": 103.8775
+                    },
+                    "uuid": "df730c5b-7140-411e-bbbf-b22581a51f44"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0390 mm)",
+            "items": [
+                {
+                    "description": "U_LDO_3V3 的参考字段",
+                    "pos": {
+                        "x": 132.3,
+                        "y": 110.2
+                    },
+                    "uuid": "820e61d2-1c29-4700-b4b5-baa6b0a5dd77"
+                },
+                {
+                    "description": "U_ESD1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 132.34,
+                        "y": 109.69
+                    },
+                    "uuid": "ec20edc8-d4f3-4bec-aac9-ace85cb53189"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0799 mm)",
+            "items": [
+                {
+                    "description": "U_ESD1 的参考字段",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 103.651
+                    },
+                    "uuid": "03240f8a-d26c-4451-8662-d94442231565"
+                },
+                {
+                    "description": "R_LED2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 133.162742,
+                        "y": 103.8775
+                    },
+                    "uuid": "b4ffaeb6-3095-4603-9248-c9e46d911ddd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_HUB_1V2 的参考字段",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 107.846
+                    },
+                    "uuid": "3cd876a8-ac44-46e3-bcd1-07a8f70c7727"
+                },
+                {
+                    "description": "C_BULK2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 105.335,
+                        "y": 108.461252
+                    },
+                    "uuid": "f637e821-e1e6-4087-b963-4897d6935100"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0910 mm)",
+            "items": [
+                {
+                    "description": "U_HUB_1V2 的参考字段",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 107.846
+                    },
+                    "uuid": "3cd876a8-ac44-46e3-bcd1-07a8f70c7727"
+                },
+                {
+                    "description": "C_BULK2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 103.865,
+                        "y": 108.461252
+                    },
+                    "uuid": "c897f759-5264-43fa-b2f6-59781ca39b36"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "U_PWR_IN 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 107.47,
+                        "y": 108.35
+                    },
+                    "uuid": "136a99cb-0ff6-4be2-93b4-aac749f82f4b"
+                },
+                {
+                    "description": "U_HUB_1V2 的参考字段",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 107.846
+                    },
+                    "uuid": "3cd876a8-ac44-46e3-bcd1-07a8f70c7727"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_AC1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 119.16,
+                        "y": 111.907836
+                    },
+                    "uuid": "545fde35-f35b-4054-8785-d775fafd4485"
+                },
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_AC1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 118.44,
+                        "y": 111.907836
+                    },
+                    "uuid": "0d43acaa-a784-4a96-a4d2-2ce2135c1c48"
+                },
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0885 mm)",
+            "items": [
+                {
+                    "description": "C_DEC_H1 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 124.25942,
+                        "y": 111.49
+                    },
+                    "uuid": "d267b25d-2a0f-4553-8c82-95cc90845b08"
+                },
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Y_HUB 的参考字段",
+                    "pos": {
+                        "x": 128.0,
+                        "y": 113.75
+                    },
+                    "uuid": "acf368f5-ae5b-466b-af67-31047a00b18e"
+                },
+                {
+                    "description": "C_X3 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 127.85942,
+                        "y": 113.71
+                    },
+                    "uuid": "e2f84bdb-0df7-4592-9cc9-5031e52085fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0838 mm)",
+            "items": [
+                {
+                    "description": "C_AC2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 120.96,
+                        "y": 111.907836
+                    },
+                    "uuid": "252089e3-65b4-4549-889a-edf4d9cc7159"
+                },
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "丝印重叠 (board setup constraints silk 间距 0.1000 mm; 实际 0.0000 mm)",
+            "items": [
+                {
+                    "description": "C_AC2 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 120.24,
+                        "y": 111.907836
+                    },
+                    "uuid": "96666df7-2861-4bfe-b278-44cce00a791f"
+                },
+                {
+                    "description": "J_HOST_USBC 的参考字段",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 111.36
+                    },
+                    "uuid": "ed177f05-f500-4ba4-b4a0-ffc0d4e6c183"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

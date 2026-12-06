@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans, system-ui, -apple-system, "Microsoft YaHei", sans-serif); color: var(--foreground); }
+  .wrap { display: flex; flex-direction: column; gap: 12px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 10px 12px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted-foreground); margin-bottom: 4px; }
+  .kpi .val { font-size: 16px; font-weight: 700; color: var(--foreground); font-family: var(--font-mono, monospace); }
+  .kpi .val.ok { color: var(--success, #22c55e); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { cursor: pointer; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); border-radius: var(--radius, 8px); padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  .tab.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .stage { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 12px; }
+  .stage img { width: 100%; height: auto; display: block; border-radius: calc(var(--radius, 10px) - 4px); }
+  .cap { margin-top: 8px; font-size: 12px; color: var(--muted-foreground); line-height: 1.5; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mini { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 10px; }
+  .mini img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .mini .t { font-size: 12px; font-weight: 600; margin-top: 6px; color: var(--foreground); }
+  .mini .s { font-size: 11px; color: var(--muted-foreground); margin-top: 2px; }
+  @media (max-width: 520px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi"><div class="lbl">KiCad 9 官方 DRC</div><div class="val ok">0 错误 · 0 未连</div></div>
+    <div class="kpi"><div class="lbl">4 层板尺寸 (ENIG)</div><div class="val">78 × 56 mm</div></div>
+    <div class="kpi"><div class="lbl">实布铜皮与过孔</div><div class="val">2,117 段 · 283 孔</div></div>
+    <div class="kpi"><div class="lbl">外壳体积 (含 4007 风扇位)</div><div class="val">86 × 64 × 23 mm</div></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-idx="0">① KiCad 9 光追立体图</button>
+    <button class="tab" data-idx="1">② PCB 正面实景</button>
+    <button class="tab" data-idx="2">③ PCB 背面（12针+风扇丝印）</button>
+    <button class="tab" data-idx="3">④ 极简 3D 外壳（无收纳槽）</button>
+  </div>
+
+  <div class="stage">
+    <img id="mainImg" src="../hardware/pcb/jlcpcb_production/pcb_3d_iso.png" alt="OmniKVM-One Rev 3.0 KiCad 9 3D Render">
+    <div class="cap" id="mainCap">KiCad 9 真实封装 3D 光追渲染：前排依次为 HDMI-A、被控端 USB-C、内嵌式 12 针（6 ATX + 6 自定义 GPIO/3V3/GND，针尖完全缩进板内）、RJ45 百兆网口与右侧 5V A1 (XH2.54) 调速风扇座；右上方 ESP32-S3 天线区 4 层全净空。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="mini">
+      <img src="../hardware/pcb/jlcpcb_production/pcb_3d_bottom.png" alt="Back Silkscreen Legend">
+      <div class="t">背面全丝印引脚图（已避开所有焊盘）</div>
+      <div class="s">1~12 针脚定义 + 5V A1 风扇红黑极性直接印在板背，接线免查手册。</div>
+    </div>
+    <div class="mini">
+      <img src="../hardware/enclosure/output/omnikvm_b_cad_renders.png" alt="3D Enclosure">
+      <div class="t">86×64×23mm 极简水密外壳（零增体积）</div>
+      <div class="s">已去除侧边收纳槽；顶盖内侧自带 4007 (40×40×7mm) 风扇 32×32mm 沉头孔位。</div>
+    </div>
+  </div>
+</div>
+<script>
+const views = [
+  {
+    src: "../hardware/pcb/jlcpcb_production/pcb_3d_iso.png",
+    cap: "KiCad 9 真实封装 3D 光追渲染：前排依次为 HDMI-A、被控端 USB-C、内嵌式 12 针（6 ATX + 6 自定义 GPIO/3V3/GND，针尖完全缩进板内）、RJ45 百兆网口与右侧 5V A1 (XH2.54) 调速风扇座；右上方 ESP32-S3 天线区 4 层全净空。"
+  },
+  {
+    src: "../hardware/pcb/jlcpcb_production/pcb_3d_top.png",
+    cap: "PCB 正面俯视：118 颗真实官方立创/KiCad 封装、138 条电气网络、3,721.7 mm 真实 4 层铜皮走线（沉金工艺）；主控侧单 USB 3.0 Type-C（C5119948）一线供电+视频+音频+HID+免拆烧录。"
+  },
+  {
+    src: "../hardware/pcb/jlcpcb_production/pcb_3d_bottom.png",
+    cap: "PCB 背面俯视：整面铺地参考层 + 左侧深绿区域为 ESP32-S3 天线 4 层全净空区；12 针（ATX+IO1/IO2/IO47/IO48/3V3/GND）与 5V A1 风扇极性丝印清晰居中，完全避开过孔与焊盘。"
+  },
+  {
+    src: "../hardware/enclosure/output/omnikvm_b_cad_renders.png",
+    cap: "3D 打印极简三件套（86×64×23mm，四角 M2.5 三明治锁紧、零铜螺母）：已删掉侧边收纳槽，顶盖内置 4007 超薄 5V 风扇进风栅与 32×32mm M3 沉头安装孔，装不装风扇都完全不增厚。"
+  }
+];
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const v = views[Number(btn.dataset.idx)];
+    document.getElementById("mainImg").src = v.src;
+    document.getElementById("mainCap").textContent = v.cap;
+  });
+});
+</script>
+</body>
+</html>
