@@ -8,7 +8,7 @@ if errorlevel 1 (
 cd /d "%~dp0"
 if not exist build mkdir build
 
-echo [1/4] Compiling app icon resource (app.rc -> build\app.res)...
+echo [1/4] Compiling app icon resource (app.rc to build\app.res)...
 rc.exe /nologo /fo build\app.res app.rc
 if errorlevel 1 exit /b 1
 
