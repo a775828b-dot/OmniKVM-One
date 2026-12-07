@@ -169,3 +169,19 @@
 | **Freerouting 2.6.0** | `scratch\freerouting\freerouting-cli.exe` | `-de board.dsn -do board.ses -mp 20 -mt 0`（**必须加 `-mt 0` 跳过卡死级后优化！**） |
 | **CAD / 渲染 / 测试环境** | `.\\.venv\Scripts\python.exe` | 已预装 `build123d`、`trimesh`、`vtk`、`easyeda2kicad`、`pytest` |
 | **自动化验证测试** | `pytest software/tests/test_omnikvm.py -v` | 一键校验 BOM 必含/禁用料号、CPL 与 BOM 1:1 对齐、KiCad DRC 0 错误 |
+| **Android 编译与无线调试** | `JDK 21` + `D:\tools\android-sdk` (API 35) + `D:\tools\gradle-8.11.1` + `D:\tools\platform-tools\adb.exe` | `gradle :app:assembleDebug --no-daemon`；`sdkmanager --licenses` 在 Windows 上需用 Python `subprocess` 逐行喂 `y\n` |
+
+---
+
+## 8. 下块板子立项前「10 条黄金检查清单」（直接复用避免返工）
+
+1. **MVP 砍需求**：只保留核心必需电路，避免多余扩展库 IC 叠加换料费与面积成本。
+2. **先验货再画板**：画原理图前先把草案 BOM 传 `https://www.jlc-smt.com/bom` 验证 **100% 现货、0 邮寄、0 转编带**。
+3. **100% 精读原厂 PDF**：芯片引脚定义、供电模式、启动配置、内部稳压器参数一律以官方原版 PDF 为准。
+4. **0-THT 纯贴片优先**：排针改 SMD 贴片件，解锁嘉立创经济型 SMT（省工程费 + 48h 快交）。
+5. **4 层板锁定 `0.30/0.45mm` 过孔 + `NPTH` 定位孔**：彻底规避 ¥200+ 小孔加价与定位孔 DRC 报错。
+6. **高速 Type-C 加 MUX**：涉及 USB 3.0 5Gbps/10Gbps 接口时，从第一版就加上 2:1 SS MUX 实现正反盲插。
+7. **MCU 选型兼顾单线免烧录器**：优先选自带原厂 USB ISP（如 CH32V / STM32 / RP2040 / ESP32-S3）且开源 GCC 工具链已验证的芯片，并在丝印标清 `BOOT`/`RST`。
+8. **嘉立创 3D 核对必存盘**：复用 §5 角度补偿表，放大逐颗核对紫点，旋转修正后务必点 **「存档当前操作」**。
+9. **3D 外壳紧配规范**：按 `pcbnew` 实测坐标建模，内腔单边 `0.20mm` 紧配 + 穿板定位柱直抵下盖 + 接口外沉台倒角兼容粗胶套线头 + 统一底面直拧常见 **NVMe M2 螺丝**。
+10. **固件/软件架构先行**：上电默认安全态（输出低电平防误触发）、协议采用简单明文 JSON 或轻量二进制、上位机优先原生零依赖（Win32 D3D11 / Android 纯 Kotlin `UsbManager` + GLES3）以省去驱动和运行时踩坑。

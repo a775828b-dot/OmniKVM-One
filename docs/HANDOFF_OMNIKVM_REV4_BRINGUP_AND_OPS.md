@@ -210,3 +210,34 @@
 ### 6.3 未来 Rev 4.2 PCB 改进备忘
 - 在 `J_HOST_USBC` 增加 1 颗 USB 3.0 2:1 MUX（如 `VL160` / `HD3SS3212`）+ CC 极性切换，实现主控端 5Gbps 正反盲插。
 - 预留 2 个微型 `SWD` 测试点（`SWDIO/SWCLK`）方便后续深度单步调试。
+
+---
+
+## 7. 项目圆满结项总复盘：成功里程碑与全链路踩坑记录（下块板子必读）
+
+### 7.1 核心成功里程碑（全部实板 / 实机验收通过）
+1. **硬件零飞线一次点亮（2/2 全良率）**：从 Rev 1 → Rev 3.1（¥1,098 且缺货）重构为 **Rev 4.0 Pocket（`64×48mm` 4 层 0-THT 纯贴片，全现货实付 ~¥599）**，首板与二号板（CH32V203 UID `CD-AB-CC-9B-BF-BE-58-06`）均上电零故障一次点亮。
+2. **单根 Type-C 免烧录器一线双刷**：仅靠一根主控 Type-C 线完成 `CH32V203C8T6`（WCH USB ISP）+ `MS2130` 板载 `GD25Q16ESIG`（USB HID `MI_04`）双芯片全量烧录与校验，实板 10 秒 + 30 秒搞定。
+3. **Rev 4.1 紧配薄壳闭环迭代**：结合首版实装反馈，将外壳优化至 `68.4×52.4×12.2mm`、`64.4×48.4mm` 紧配内腔、加宽外沉台 USB-C/HDMI 开口、4 根 `Ø2.42mm` 顶盖穿板柱锁死 PCB + 底面直拧常见 **NVMe M2 螺丝**，布尔零干涉且 100% 水密。
+4. **Windows 纯原生极限低延迟端**：`OmniKVMNative.exe`（610 KB 零依赖），实现 `1K 60` ↔ `2K 50` 无损 YUY2 热切换、GPU ~1.0ms、串口 RTT `0.28–0.5ms`、`WH_KEYBOARD_LL` 无视中文输入法、WASAPI 48kHz 音频、双向中英文剪贴板/拖拽传文件、以及 15 工具 MCP + 全能力 `AI接入` 中心。
+5. **Android 平板原生端跨端落地**：纯 Kotlin 零 NDK 依赖直连 `MS2130` Bulk UVC + `CH32V203` CDC + 48kHz USB 音频，在联想 TB522FU（Android 16 / 3.8K 3:2 屏）实测 **`1920×1080 61fps YUY2` + `HID 0.3–0.6ms` + `2K50 / 2.5K50` 平板比例满屏 + 隐藏双光标单指针** 全部丝滑运行，已开源发布于 `https://github.com/a775828b-dot/OmniKVM-One`。
+
+### 7.2 跨阶段全链路「踩坑 → 根因 → 永久解法」总表
+
+| 领域 | 踩过的坑 | 根本原因 | 永久解法（下个项目直接照抄） |
+|---|---|---|---|
+| **芯片选型与供应链** | 网上查有货的 `VL817` / `CH340C` 传到嘉立创 SMT 变红色「邮寄」 | 立创商城库存 ≠ 嘉立创 SMT 贴片库存；管装芯片会被自动替换成 0 库存转编带料号 | **画板前先传测试 BOM 到 `jlc-smt.com/bom` 跑通「100% 现货、0 邮寄」再开画** |
+| **芯片数据手册** | 搜索摘要误称 `CH32V203 PB6/PB7` 只是 I2C；手写 C 编号多次串号 | 二手资料不准、凭记忆写料号极易出错 | **必须下载原厂 PDF 逐脚核对；所有 C 编号经 `jlc-smt.com` 回显五要素校验** |
+| **芯片未公开参数** | `GL3510` 内部 DCDC 基准 `V_FB` 手册未写明 | 猜分压电阻可能导致核心过压烧片 | **直接采用手册明确给出的外置稳压器模式（`SY8089AAAC` 精确输出 `1.200V`）** |
+| **PCB 工艺成本** | 4 层板默认 0.20mm 过孔加收 ¥200+ 小孔费；导入连接器定位柱报 DRC 短路 | 嘉立创 4 层免费过孔下限为 `0.30mm`；EasyEDA 无铜定位孔误设为 PTH | **脚本强制锁定 `0.30/0.45mm` 过孔，自动将无引脚定位孔转为 `NPTH`** |
+| **USB 3.0 正反插** | 主控端 Type-C 插反一面退回 USB 2.0 导致 MS2130 无法 60fps 出图 | 省掉了 USB 3.0 2:1 MUX 仅接单组 SuperSpeed 差分对 | **下代 USB 3.0 板子直接加 1 颗 `VL160`/`HD3SS3212` + CC 切换实现盲插** |
+| **SMT 3D 方向** | `SY8089` / `CH32V203` / `AMS1117` / `S8050` 在嘉立创 3D 里旋转角度偏差 90°/180° | KiCad 封装 0° 定义与嘉立创卷带基准角不同 | **复用已验证的 16 项角度补偿表，上传后必须放大核对紫点并点「存档当前操作」** |
+| **3D 外壳实装** | 首版壳 PCB 晃动、壳厚冗余、USB-C 粗胶套顶壳插不进、长螺丝不好找 | 仅按连接器金属壳开孔未算胶套包络；内腔余量过大；选了冷门 `M2.5×12` | **内腔单边 `0.20mm` 紧配 + 顶盖穿板定位柱直抵下盖 + 接口外侧 `0.6mm` 沉台倒角 + 统一用常见 NVMe `M2` 螺丝直拧** |
+| **RISC-V GCC 固件** | 标准开源 `xpack-riscv-none-elf-gcc` 编译 WCH 工程后进中断直接硬死机 | WCH 原厂启动文件开启 `INTSYSCR=0x3` 硬件压栈（仅兼容魔改 MounRiver GCC） | **启动汇编将 `0x804` 置 `0x0`、`mstatus=0x1888`，所有 ISR 声明 `interrupt("machine")`** |
+| **Windows 刷机工具** | `wchisp nightly` 报缺闭源 `CH375DLL64.dll`；空片 MS2130 打不开画面 | 新版默认走 WCH 闭源 DLL；空 Flash 启动在 ROM 模式 `534D:2130` | **锁定 `wchisp v0.3.0` + Zadig `WinUSB`；MS2130 用 `ms213x_flash` 刷完必须冷拔插** |
+| **ATX 防误触发** | 串口 DTR/RTS 直连光耦会导致电脑开关串口/重启时误触发目标机开关机 | 操作系统打开/关闭串口自动翻转 DTR/RTS | **严禁串口流控脚直推光耦；必须走 MCU 协议指令 + 上电初始化前先 `ResetBits` 拉低** |
+| **Android UVC 权限** | Android 10–16 申请 MS2130 USB 权限时 80ms 静默返回 `granted=false` 且不弹窗 | 系统强制要求访问 `USB_CLASS_VIDEO (14)` 设备必须声明并授予 `CAMERA` 权限 | **在 `AndroidManifest.xml` 声明并在扫描 USB 前先动态申请 `android.permission.CAMERA`** |
+| **Android 音视频并行** | 同时要 1080P60 视频与 48kHz USB 音频时容易互斥抢占 | 若 UVC 引擎把 Audio 接口一起 claim 会踢掉内核 `snd-usb-audio` | **UVC 仅 claim IF0(VC)+IF1(VS)，绝不触碰 IF2/IF3(Audio)，由系统原生 `AudioRecord` 采集** |
+| **Android 双指针** | 外接鼠标在国产平板 ROM（联想 ZUI）上 `PointerIcon.TYPE_NULL` 仍露出系统箭头 | 部分 OEM ROM 把 `TYPE_NULL` 回退为默认光标 | **在 `onResolvePointerIcon` 返回 `2×2` 全透明自定义 `Bitmap PointerIcon` + 配套 `PointerCapture` 硬件锁鼠标** |
+| **Android 高带宽 2K** | 2K 50fps YUY2 达 `368~410 MB/s`，单缓冲锁竞争易掉帧 | USB Bulk 线程拷贝与 GL 上传争抢同一把锁、URB 队列深度不足 | **匹配 `dwMaxPayloadTransferSize (15360B)` + 24 深度直接 `ByteBuffer` 队列 + OpenGL 无锁三缓冲** |
+
