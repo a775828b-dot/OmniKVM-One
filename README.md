@@ -49,11 +49,8 @@
 OmniKVM-One/
 ├── README.md
 ├── docs/
-│   ├── HANDOFF_OMNIKVM_REV4_BRINGUP_AND_OPS.md  # 实板调试、一线双刷 SOP、原生客户端与 MCP 全量运维指南
-│   ├── HANDOFF_JLCPCB_PCB_SMT_3DP_PLAYBOOK.md   # 嘉立创 4 层板打样 / SMT 方向核对 / 3D 打印外壳实战避坑指南
-│   ├── hardware_spec.md                         # 硬件电路规格与接口说明
-│   ├── pcb_wiring_assembly_guide.html           # 交互式接线与组装指引
-│   └── kicad_real_3d_gallery.html               # 3D 渲染画廊（相对路径，浏览器直接打开）
+│   ├── HANDOFF_OMNIKVM_REV4_BRINGUP_AND_OPS.md  # 实板调试、一线双刷 SOP、Windows/Android 客户端与 MCP 全量运维交接文档
+│   └── HANDOFF_JLCPCB_PCB_SMT_3DP_PLAYBOOK.md   # 嘉立创 4 层板打样 / SMT 方向核对 / Rev 4.1 紧配 3D 打印外壳避坑手册
 ├── hardware/
 │   ├── pcb/
 │   │   ├── BOM_JLCPCB.csv                       # 嘉立创 SMT 物料清单（100% 现货 C 编号）
