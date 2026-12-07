@@ -9,6 +9,7 @@
 #include <windowsx.h>
 #include <shellapi.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <string>
@@ -18,11 +19,9 @@
 #include "agent_kit.h"
 
 // Native HiDPI Dark "AI Agent Onboarding Center" dialog:
-// Lets ANY user on ANY PC click 1 button to copy:
-//   1) Full universal AI Agent prompt (hardware control + auto SSH reuse/deploy + bidirectional sync)
-//   2) Dynamically path-resolved MCP Server JSON config
-//   3) Focused "Deploy SSH & Bidirectional Sync" prompt
-//   4) Direct link to open omnikvm_sync.ini
+// Lets ANY user on ANY PC copy a complete self-contained onboarding guide (capabilities +
+// all 15 MCP tools + local HTTP bridge + safe SSH/sync deployment + prompt to await user request),
+// or copy standalone MCP JSON / SSH setup shortcut, or open omnikvm_sync.ini.
 class AgentKitDialog {
 public:
     ~AgentKitDialog() { destroy(); }
@@ -58,6 +57,7 @@ public:
             DestroyWindow(hwnd_);
             hwnd_ = nullptr;
         }
+        if (titleFont_) { DeleteObject(titleFont_); titleFont_ = nullptr; }
         if (uiFont_) { DeleteObject(uiFont_); uiFont_ = nullptr; }
         if (monoFont_) { DeleteObject(monoFont_); monoFont_ = nullptr; }
         if (editBgBrush_) { DeleteObject(editBgBrush_); editBgBrush_ = nullptr; }
@@ -83,9 +83,13 @@ private:
         if (dpi == 0) dpi = 96;
         dpiScale_ = static_cast<float>(dpi) / 96.0f;
 
+        if (titleFont_) DeleteObject(titleFont_);
         if (uiFont_) DeleteObject(uiFont_);
         if (monoFont_) DeleteObject(monoFont_);
-        uiFont_ = CreateFontW(-dp(14), 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE,
+        titleFont_ = CreateFontW(-dp(15), 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+                                 DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+                                 CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Microsoft YaHei UI");
+        uiFont_ = CreateFontW(-dp(13), 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE,
                               DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
                               CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Microsoft YaHei UI");
         monoFont_ = CreateFontW(-dp(14), 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
@@ -144,17 +148,18 @@ private:
         mcpJson_    = agent_kit::build_mcp_json(rp);
         sshPrompt_  = agent_kit::build_ssh_setup_prompt(rp, sc, conn, peer, disc, port_);
 
-        std::wstring status = L"协同状态: ";
+        std::wstring status = L"本地接口: 127.0.0.1:" + std::to_wstring(port_) + L"  |  协同: ";
         if (conn) {
             status += L"已连接 (" + sync_proto::utf8_to_wide(peer) + L")";
         } else if (sync_ && sync_->is_enabled()) {
-            status += L"正在重连 (" + sync_proto::utf8_to_wide(sc.mode == "tcp" ? sc.tcp_host : sc.ssh_target) + L")";
+            status += L"重连中 (" + sync_proto::utf8_to_wide(sc.mode == "tcp" ? sc.tcp_host : sc.ssh_target) + L")";
         } else {
             status += L"纯硬件模式";
         }
-        status += L"  |  本机自动检测到 " + std::to_wstring(disc.config_hosts.size()) +
-                  L" 个 ~/.ssh/config 别名、" + std::to_wstring(disc.known_lan_hosts.size()) +
-                  L" 个局域网 SSH 记录、" + std::to_wstring(disc.pub_keys.size()) + L" 个公钥（优先复用已有配置）";
+        status += L"  |  自动发现 " + std::to_wstring(disc.config_hosts.size()) +
+                  L" 个 SSH 别名 / " + std::to_wstring(disc.known_lan_hosts.size()) +
+                  L" 个局域网记录 / " + std::to_wstring(disc.pub_keys.size()) + L" 个公钥" +
+                  (rp.mcp_server_py.empty() ? L"" : L"  |  MCP 15工具就绪");
         statusLine_ = status;
 
         const std::string& cur = (tab == TAB_MCP) ? mcpJson_ : ((tab == TAB_SSH) ? sshPrompt_ : fullPrompt_);
@@ -169,8 +174,8 @@ private:
         if (!hwnd_ || !editHwnd_) return;
         RECT rc{};
         GetClientRect(hwnd_, &rc);
-        int topH = dp(104);
-        int pad = dp(12);
+        int topH = dp(132);
+        int pad = dp(14);
         SetWindowPos(editHwnd_, nullptr,
                      pad, topH,
                      std::max(100, static_cast<int>(rc.right - rc.left) - pad * 2),
@@ -181,10 +186,10 @@ private:
     void create_window() {
         editBgBrush_ = CreateSolidBrush(RGB(15, 23, 42));
         btns_ = {
-            { TAB_FULL,     L"复制全能提示词 (控机+双向同步)", 236, true  },
-            { TAB_MCP,      L"复制 MCP 配置 JSON",             168, false },
-            { TAB_SSH,      L"复制“部署SSH与双向同步”提示词",  236, false },
-            { BTN_OPEN_INI, L"打开同步配置 INI",                136, false },
+            { TAB_FULL,     L"★ 一键复制全能接入提示词 (推荐)", 252, true  },
+            { TAB_MCP,      L"仅复制 MCP 配置 JSON",            172, false },
+            { TAB_SSH,      L"复制“部署双向同步/SSH”指令",       220, false },
+            { BTN_OPEN_INI, L"打开同步配置 INI",                138, false },
         };
 
         RECT ownerRc{};
@@ -193,15 +198,15 @@ private:
         if (dpi == 0) dpi = 96;
         dpiScale_ = static_cast<float>(dpi) / 96.0f;
 
-        int w = dp(860);
-        int h = dp(600);
+        int w = dp(920);
+        int h = dp(650);
         int x = owner_ ? (ownerRc.left + (ownerRc.right - ownerRc.left - w) / 2) : CW_USEDEFAULT;
         int y = owner_ ? (ownerRc.top + (ownerRc.bottom - ownerRc.top - h) / 2) : CW_USEDEFAULT;
 
         hwnd_ = CreateWindowExW(
             WS_EX_WINDOWEDGE,
             L"OmniKVM_AgentDialog",
-            L"OmniKVM AI Agent 接入中心 — 复制发给任意 Agent 即可控机与自动部署 SSH/双向剪贴板",
+            L"OmniKVM-One · AI Agent 接入中心 — 复制发给任意 Agent，直接说出你的需求即可",
             WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
             x, y, w, h,
             owner_, nullptr, hInst_, this);
@@ -210,7 +215,7 @@ private:
         editHwnd_ = CreateWindowExW(
             WS_EX_CLIENTEDGE, L"EDIT", L"",
             WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
-            dp(12), dp(104), w - dp(24), h - dp(120),
+            dp(14), dp(132), w - dp(28), h - dp(146),
             hwnd_, nullptr, hInst_, nullptr);
         SendMessageW(editHwnd_, WM_SETFONT, reinterpret_cast<WPARAM>(monoFont_), TRUE);
         SendMessageW(editHwnd_, EM_SETLIMITTEXT, 262144, 0);
@@ -220,7 +225,7 @@ private:
     void on_action(int id) {
         if (id == BTN_OPEN_INI) {
             if (sync_) ShellExecuteW(hwnd_, L"open", sync_->ini_path().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            bannerMsg_ = L"已用系统记事本打开 omnikvm_sync.ini（修改保存后点击主窗口【协同】关->开即可生效）";
+            bannerMsg_ = L"已用系统记事本打开 omnikvm_sync.ini（保存后点击主窗口【协同】关->开即可热生效）";
             InvalidateRect(hwnd_, nullptr, FALSE);
             return;
         }
@@ -228,11 +233,11 @@ private:
         const std::string& cur = (id == TAB_MCP) ? mcpJson_ : ((id == TAB_SSH) ? sshPrompt_ : fullPrompt_);
         if (copy_to_local_clipboard_no_sync(cur)) {
             if (id == TAB_MCP) {
-                bannerMsg_ = L"✅ 已复制本机自适应 MCP JSON！直接粘贴到 Cursor / Claude / T3 Code / Antigravity 的 mcpServers 即可。";
+                bannerMsg_ = L"✅ 已复制本机自适应 MCP JSON！粘贴到 Cursor / Claude / Codex / T3 Code / Antigravity 的 mcpServers 即可。";
             } else if (id == TAB_SSH) {
-                bannerMsg_ = L"✅ 已复制 SSH & 双向同步部署提示词！直接粘贴发给你的 AI Agent（将优先复用本机已有 SSH）。";
+                bannerMsg_ = L"✅ 已复制「部署双向同步/SSH」指令！直接粘贴发给你的 AI Agent（将优先复用本机已有 SSH）。";
             } else {
-                bannerMsg_ = L"✅ 已复制全能提示词！直接粘贴给任意 AI Agent，它立刻就会看屏幕、控键鼠并帮你部署双向剪贴板/传文件。";
+                bannerMsg_ = L"✅ 已复制全能接入提示词！直接粘贴发给任意 AI Agent，然后说出你想让它做的事即可（不会覆盖被控端剪贴板）。";
             }
         } else {
             bannerMsg_ = L"⚠ 写入剪贴板失败，请在下方预览框按 Ctrl+A / Ctrl+C 手动复制。";
@@ -295,17 +300,25 @@ private:
                 HDC hdc = BeginPaint(hwnd, &ps);
                 RECT cr{};
                 GetClientRect(hwnd, &cr);
-                int topH = self->dp(104);
+                int topH = self->dp(132);
                 RECT topRc{ 0, 0, cr.right, topH };
                 HBRUSH bg = CreateSolidBrush(RGB(11, 17, 32));
                 FillRect(hdc, &topRc, bg);
                 DeleteObject(bg);
 
                 SetBkMode(hdc, TRANSPARENT);
-                SelectObject(hdc, self->uiFont_);
 
-                int x = self->dp(12);
-                int y = self->dp(10);
+                // Header Intro Line: crystal-clear 3-step guide for any user
+                SelectObject(hdc, self->titleFont_);
+                SetTextColor(hdc, RGB(241, 245, 249));
+                RECT hdRc{ self->dp(14), self->dp(10), cr.right - self->dp(14), self->dp(34) };
+                DrawTextW(hdc,
+                          L"如何接入：点下方蓝色按钮复制全能说明 → 粘贴发给任意 AI Agent → 直接说出你的需求（控电脑 / 配 MCP / 装 SSH 双向传文件）",
+                          -1, &hdRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+                SelectObject(hdc, self->uiFont_);
+                int x = self->dp(14);
+                int y = self->dp(40);
                 int bh = self->dp(34);
                 int gap = self->dp(8);
                 int rad = self->dp(7);
@@ -337,15 +350,15 @@ private:
                     DrawTextW(hdc, b.label, -1, &tr, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                 }
 
-                // Line 1: auto-detected SSH & sync status
-                RECT stRc{ self->dp(14), self->dp(50), cr.right - self->dp(14), self->dp(74) };
+                // Line 1: auto-detected hardware / SSH / MCP status
+                RECT stRc{ self->dp(14), self->dp(80), cr.right - self->dp(14), self->dp(102) };
                 SetTextColor(hdc, RGB(148, 163, 184));
                 DrawTextW(hdc, self->statusLine_.c_str(), -1, &stRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
                 // Line 2: feedback / guidance banner
-                RECT bnRc{ self->dp(14), self->dp(74), cr.right - self->dp(14), self->dp(98) };
+                RECT bnRc{ self->dp(14), self->dp(103), cr.right - self->dp(14), self->dp(126) };
                 const std::wstring& bn = self->bannerMsg_.empty()
-                    ? L"提示：点击上方任意按钮即可一键复制（不会覆盖被控端剪贴板），粘贴给你的 AI Agent 即可直接接管或部署。"
+                    ? L"已包含：本软件全部硬件/软件功能、15 个 MCP 工具 + 自适应 JSON、本地 HTTP API、安全规范与待命指令（复制不会影响被控端剪贴板）。"
                     : self->bannerMsg_;
                 SetTextColor(hdc, self->bannerMsg_.empty() ? RGB(96, 165, 250) : RGB(74, 222, 128));
                 DrawTextW(hdc, bn.c_str(), -1, &bnRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
@@ -370,6 +383,7 @@ private:
     uint16_t port_ = 8765;
 
     float dpiScale_ = 1.0f;
+    HFONT titleFont_ = nullptr;
     HFONT uiFont_ = nullptr;
     HFONT monoFont_ = nullptr;
     HBRUSH editBgBrush_ = nullptr;

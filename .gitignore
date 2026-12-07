@@ -1,5 +1,6 @@
-# Personal / sensitive runtime configs & order receipts (NEVER commit!)
+# Personal / sensitive runtime configs, raw unmasked photos & order receipts (NEVER commit!)
 omnikvm_sync.ini
+docs/imager/
 *SMT订单核对*.pdf
 *.pem
 *.key
@@ -26,6 +27,13 @@ firmware/**/build/obj/
 firmware/**/build/*.map
 firmware/**/build/*.elf
 firmware/**/build/*.hex
+
+# Android Gradle build intermediates & local SDK path (keep prebuilt android_app/release/*.apk!)
+android_app/.gradle/
+android_app/.kotlin/
+android_app/build/
+android_app/app/build/
+android_app/local.properties
 
 # OS & editor junk
 .DS_Store

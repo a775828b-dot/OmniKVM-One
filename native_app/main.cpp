@@ -61,6 +61,7 @@ struct ToolBtn {
 
 enum BtnId {
     BTN_FULLSCREEN = 1,
+    BTN_RES,
     BTN_VKBD,
     BTN_CURSOR,
     BTN_AUDIO,
@@ -100,6 +101,7 @@ static bool                 g_fullscreen = false;
 static WINDOWPLACEMENT      g_savedPlacement{ sizeof(WINDOWPLACEMENT) };
 static DWORD                g_savedStyle = 0;
 static bool                 g_hideCursor = true;  // Default ON: single Target B cursor inside video!
+static bool                 g_res2k = false;      // false = 1K (1920x1080@60), true = 2K (2560x1440@50)
 static bool                 g_kbdCapture = true;
 static uint8_t              g_activeMod = 0;
 static uint8_t              g_activeKeys[6] = { 0 };
@@ -111,6 +113,7 @@ static std::chrono::steady_clock::time_point g_toastUntil;
 
 static std::vector<ToolBtn> g_btns = {
     { BTN_FULLSCREEN, L"全屏F11",      62, false },
+    { BTN_RES,        L"1K 60",        54, false },
     { BTN_VKBD,       L"虚拟键盘",     68, false },
     { BTN_CURSOR,     L"单指针",       56, false },
     { BTN_AUDIO,      L"声音:开",      62, false },
@@ -466,6 +469,26 @@ static LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lP
 static void handle_toolbar_command(int id) {
     switch (id) {
         case BTN_FULLSCREEN: toggle_fullscreen(); break;
+        case BTN_RES: {
+            g_res2k = !g_res2k;
+            const uint32_t tw = g_res2k ? 2560 : 1920;
+            const uint32_t th = g_res2k ? 1440 : 1080;
+            show_toast(g_res2k ? L"正在切换 2K (2560x1440@50)..." : L"正在切换 1K (1920x1080@60)...", 2000);
+            InvalidateRect(g_toolbarHwnd, nullptr, FALSE);
+            std::thread([tw, th]() {
+                bool ok = g_video.switch_resolution(tw, th);
+                if (ok) {
+                    wchar_t buf[96];
+                    std::swprintf(buf, 96, L"已切换 %ux%u YUY2 无损", g_video.video_width(), g_video.video_height());
+                    show_toast(buf, 2400);
+                } else {
+                    g_res2k = (g_video.video_width() >= 2500);
+                    show_toast(L"分辨率切换失败（请确认 USB 3.0 已连接）", 3000);
+                }
+                if (g_toolbarHwnd) InvalidateRect(g_toolbarHwnd, nullptr, FALSE);
+            }).detach();
+            break;
+        }
         case BTN_VKBD:       g_vkbd.toggle(); break;
         case BTN_CURSOR:
             g_hideCursor = !g_hideCursor;
@@ -564,7 +587,8 @@ static LRESULT CALLBACK ToolbarWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 b.rc = { x, btnPadY, x + bw, g_toolbarHeight - btnPadY };
                 x += bw + btnGap;
 
-                bool active = (b.id == BTN_VKBD && g_vkbd.is_visible()) ||
+                bool active = (b.id == BTN_RES && g_res2k) ||
+                              (b.id == BTN_VKBD && g_vkbd.is_visible()) ||
                               (b.id == BTN_CURSOR && g_hideCursor) ||
                               (b.id == BTN_AUDIO && g_audio.is_active() && !g_audio.is_muted()) ||
                               (b.id == BTN_SYNC && g_sync.is_connected());
@@ -591,6 +615,7 @@ static LRESULT CALLBACK ToolbarWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 DeleteObject(pen);
 
                 const wchar_t* lbl = b.label;
+                if (b.id == BTN_RES) lbl = g_res2k ? L"2K 50" : L"1K 60";
                 if (b.id == BTN_AUDIO) {
                     if (!g_audio.is_active()) lbl = L"声音:无";
                     else lbl = g_audio.is_muted() ? L"声音:关" : L"声音:开";

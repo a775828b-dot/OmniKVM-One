@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MS2130 USB 3.0 HDMI Capture (C1-1 USB3 Video: 345F:2130 & ROM: 534D:2130) -->
+    <usb-device vendor-id="13407" product-id="8496" />
+    <usb-device vendor-id="21325" product-id="8496" />
+    <!-- CH32V203C8T6 OmniKVM-One Control (1A86:FE0C) -->
+    <usb-device vendor-id="6790" product-id="65036" />
+</resources>

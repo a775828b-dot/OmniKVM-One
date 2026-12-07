@@ -2,37 +2,37 @@
   "bottom": {
     "file": "omnikvm_rev4_bottom.stl",
     "watertight": true,
-    "volume_cm3": 11.4,
-    "est_resin_g": 13.1,
-    "triangles": 16160,
+    "volume_cm3": 5.74,
+    "est_resin_g": 6.6,
+    "triangles": 17612,
     "extents_mm": [
-      70.0,
-      54.0,
-      12.4
+      75.6,
+      51.6,
+      2.6
     ]
   },
   "top": {
     "file": "omnikvm_rev4_top.stl",
     "watertight": true,
-    "volume_cm3": 7.55,
-    "est_resin_g": 8.7,
-    "triangles": 18192,
+    "volume_cm3": 11.87,
+    "est_resin_g": 13.7,
+    "triangles": 25888,
     "extents_mm": [
-      70.0,
-      54.0,
-      9.8
+      75.6,
+      51.6,
+      11.95
     ]
   },
   "pcb": {
     "file": "ref_pcb_rev4.stl",
     "watertight": true,
-    "volume_cm3": 6.89,
-    "est_resin_g": 7.9,
-    "triangles": 1416,
+    "volume_cm3": 6.97,
+    "est_resin_g": 8.0,
+    "triangles": 1188,
     "extents_mm": [
       64.0,
-      49.15,
-      10.6
+      50.0,
+      10.8
     ]
   }
 }

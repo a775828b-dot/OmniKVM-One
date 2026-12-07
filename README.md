@@ -1,9 +1,9 @@
 <div align="center">
   <img src="native_app/assets/omnikvm_icon.png" alt="OmniKVM-One Icon" width="128" height="128" />
   <h1>OmniKVM-One Rev 4.0 (Pocket Edition)</h1>
-  <p><b>开源软硬一体 1080P60 USB 3.0 物理 KVM + AI Agent 硬件级控机套件（64 × 48 mm 四层纯贴片）</b></p>
+  <p><b>开源软硬一体 1K60 / 2K50 USB 3.0 物理 KVM + AI Agent 硬件级控机套件（64 × 48 mm 四层纯贴片）</b></p>
   <p>
-    零飞线一次点亮 · 单根 Type-C 一线双刷 · 原生 C++ Direct3D 11 极限低延迟 · 一键 AI 接入 (MCP + HTTP) · 双向中文剪贴板与拖拽传文件
+    零飞线一次点亮 · 单根 Type-C 一线双刷 · Windows 原生 D3D11 + Android 平板原生 App · 1K60 / 2K50 切换 · 一键 AI 接入 (MCP + HTTP)
   </p>
 </div>
 
@@ -28,9 +28,13 @@
   - **物理光耦隔离 ATX 控电**：2× `EL357N` 驱动主板 `PWR` / `RST`（支持短按开机、复位、5s 强制断电）。
   - **单线 Type-C 一线双刷**：无需外部烧录器（无需 WCH-Link / CH341A 夹子），仅用一根 Type-C 线连接主控端即可分别刷写 `CH32V203`（WCH USB ISP）和 `MS2130` 板载 SPI Flash（USB HID `MI_04`）。
 - **纯原生 Win32 C++ 极限低延迟客户端（[OmniKVMNative.exe](native_app/build/OmniKVMNative.exe)）**：
-  - **画面**：MediaFoundation 强制无压缩 `YUY2 1080P60` + Direct3D 11 HLSL BT.709 GPU 直出 + `DXGI_SWAP_EFFECT_FLIP_DISCARD (ALLOW_TEARING)`，实测 **~60fps / GPU ~1.0 ms**。
+  - **画面**：MediaFoundation 强制无压缩 `YUY2` + Direct3D 11 HLSL BT.709 GPU 直出 + `DXGI_SWAP_EFFECT_FLIP_DISCARD (ALLOW_TEARING)`，支持工具栏一键热切换 **`1K 60` (`1920×1080@60`)** 与 **`2K 50` (`2560×1440@50`)**，实测 **~60fps / GPU ~1.0 ms**。
   - **键鼠**：Win32 直连串口（实测串口 RTT **0.3–0.5 ms**）+ `WH_KEYBOARD_LL` 底层硬件扫描码钩子（窗口态同样接管 `Win` / `Alt+Tab`，100% 无视中文输入法），支持单/双指针切换与 HiDPI 悬浮虚拟键盘。
   - **音频**：WASAPI 低延迟 48kHz 立体声直通。
+- **全新 Android 平板原生客户端（[OmniKVM-One-Android.apk](android_app/release/OmniKVM-One-Android.apk) · 实机验证）**：
+  - **直连 USB-C OTG 1K60 / 2K50 无损出图**：纯 Kotlin 零 NDK 依赖直读 `MS2130` Bulk UVC `YUY2` + OpenGL ES 3.0 BT.709 无锁三缓冲渲染（兼容 Android 9–16）。
+  - **平板比例深度适配**：支持 **`1K 16:9 (1920×1080@60)`**、**`1K 平板 (1920×1200@60)`**、**`2K 16:9 (2560×1440@50)`**、**`2K 平板 (2560×1600@50)`** 切换，配合 **`铺满平板` / `原始比例` / `等比裁切`** 三档画面适配（3:2 / 16:10 满屏无黑边）。
+  - **电脑级操控体验**：免驱 `CH32V203` CDC-ACM（实测 RTT **0.3–0.6 ms**），支持 `直点模式`/`触控板`、外接蓝牙/USB 键鼠直通、自定义透明 `PointerIcon` 单指针隐藏 + **`锁鼠标`** (`PointerCapture`)、悬浮 PC 软键盘、`键入文本`、48kHz USB HDMI 音频直通与 `ATX 电源` 控制。
 - **AI Agent 原生友好（点击工具栏蓝色 `AI接入` 按钮即可使用）**：
   - **开箱即用**：内置 `127.0.0.1:8765` 本地控制桥接，点击工具栏 **`AI接入`** 一键复制通用提示词或本机自适应 **MCP Server JSON**，粘贴给任意 AI Agent（Cursor / Claude / T3 Code / Antigravity / Codex / Cline 等），即可在 BIOS、登录界面、Linux、Windows、macOS 下看屏幕、控键鼠、开关机。
   - **智能双向中文剪贴板 & 拖拽传文件**：
@@ -64,7 +68,11 @@ OmniKVM-One/
 │   ├── main.cpp / *.h / target_agent.cpp        # 纯原生 C++ 客户端与零依赖 Windows 被控端代理源码
 │   ├── assets/                                  # 应用图标（omnikvm_icon.png / omnikvm.ico）
 │   ├── build_native.bat                         # MSVC 2022 一键编译并打包便携分发目录
-│   └── build/                                   # 880 KB 便携即用包（OmniKVMNative.exe + OmniKVMTargetAgent.exe + omnikvm_sync_agent.py）
+│   └── build/                                   # 便携即用包（OmniKVMNative.exe + OmniKVMTargetAgent.exe + omnikvm_sync_agent.py）
+├── android_app/
+│   ├── app/src/main/java/com/omnikvm/android/   # 纯 Kotlin Android 平板客户端源码（UVC Bulk / GLES3 / CDC HID / 音频 / 软键盘）
+│   ├── README.md                                # Android 平板端特性与构建说明
+│   └── release/OmniKVM-One-Android.apk          # 预编译安装包（直接安装到 Android 平板即可使用）
 └── software/
     ├── mcp_server.py                            # 标准 stdio AI MCP Server（15 个硬件操控与同步配置工具）
     ├── omnikvm_sync_agent.py                    # 跨平台双向剪贴板/传文件代理（Linux Wayland/X11, macOS, Windows）
@@ -86,9 +94,9 @@ OmniKVM-One/
 1. **刷 CH32V203**：按住板上 `SW_BOOT` + 点按 `SW_RST` 进入 WCH USB ISP，用 `wchisp`（v0.3.0+ WinUSB）烧录 `firmware/ch32v203_omnikvm/build/omnikvm_ch32v203.bin`。
 2. **刷 MS2130**：使用 `ms213x_flash` 通过自带 USB HID 刷入官方 USB3 固件后重插 Type-C。
 
-### 3. 启动原生客户端 & 接入 AI Agent
-1. 直接双击 [native_app/build/OmniKVMNative.exe](native_app/build/OmniKVMNative.exe)（无需 Python，零依赖；如需自行编译运行 `native_app\build_native.bat`）。
-2. 点击顶部蓝色 **`AI接入`** 按钮，一键复制通用提示词或 MCP 配置 JSON，发给你的 AI Agent 即可直接看屏幕、控键鼠，并让 Agent 自动复用本机已有 SSH 或帮新电脑部署双向剪贴板与拖拽传文件。
+### 3. 启动桌面 / 平板客户端 & 接入 AI Agent
+1. **Windows 桌面端**：直接双击 [native_app/build/OmniKVMNative.exe](native_app/build/OmniKVMNative.exe)（零依赖，支持 `1K 60` / `2K 50` 切换；如需自行编译运行 `native_app\build_native.bat`）。点击顶部蓝色 **`AI接入`** 按钮，一键复制完整能力介绍提示词或 MCP 配置 JSON 发给任意 AI Agent。
+2. **Android 平板端**：直接安装 [android_app/release/OmniKVM-One-Android.apk](android_app/release/OmniKVM-One-Android.apk)，用 USB-C 线将 OmniKVM-One 主控口接入平板并授予 USB/相机权限，即可享受 1K60 / 2K50 满屏画面、48kHz 音频与外接键鼠/触控直控。
 
 ### 4. 运行自动化测试（可选）
 ```powershell

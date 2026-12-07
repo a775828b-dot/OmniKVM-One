@@ -1,6 +1,7 @@
 """
-Verify Rev 4.0 Pocket STL geometry (watertightness, volume, dimensions) and render
-a crisp 4-panel Z-buffered VTK studio sheet directly from the real STL meshes.
+Verify Rev 4.1 Pocket STL geometry (watertightness, volume, dimensions, zero collision) and
+render a crisp 6-panel Z-buffered VTK inspection sheet showing BOTH connector faces WITH the
+real PCB seated inside, the through-PCB locating pillars, and bottom NVMe M2 screw counterbores!
 """
 
 from pathlib import Path
@@ -32,14 +33,14 @@ def load_stl_actor(path: Path, color_rgb: tuple, offset=(0.0, 0.0, 0.0), specula
     actor.SetPosition(*offset)
     prop = actor.GetProperty()
     prop.SetColor(*color_rgb)
-    prop.SetAmbient(0.22)
+    prop.SetAmbient(0.24)
     prop.SetDiffuse(0.76)
     prop.SetSpecular(specular)
     prop.SetSpecularPower(28.0)
     return actor
 
 
-def render_panel(actors_spec, cam_pos, focal, view_up, size=(760, 560)):
+def render_panel(actors_spec, cam_pos, focal, view_up, size=(720, 500)):
     ren = vtk.vtkRenderer()
     ren.SetBackground(0.085, 0.102, 0.135)
     ren.SetBackground2(0.045, 0.055, 0.075)
@@ -51,8 +52,8 @@ def render_panel(actors_spec, cam_pos, focal, view_up, size=(760, 560)):
     ren.AutomaticLightCreationOff()
     for pos, col, inten in [
         ((150, -170, 190), (1.0, 0.99, 0.96), 0.95),
-        ((-170, 130, 120), (0.78, 0.86, 1.0), 0.55),
-        ((0, 0, -150), (0.55, 0.62, 0.72), 0.30),
+        ((-170, 130, 140), (0.80, 0.88, 1.0), 0.60),
+        ((20, 40, -180), (0.65, 0.72, 0.82), 0.45),
     ]:
         lt = vtk.vtkLight()
         lt.SetLightTypeToSceneLight()
@@ -66,7 +67,7 @@ def render_panel(actors_spec, cam_pos, focal, view_up, size=(760, 560)):
     cam.SetPosition(*cam_pos)
     cam.SetFocalPoint(*focal)
     cam.SetViewUp(*view_up)
-    cam.SetViewAngle(28.0)
+    cam.SetViewAngle(27.0)
     ren.ResetCameraClippingRange()
 
     win = vtk.vtkRenderWindow()
@@ -125,73 +126,95 @@ def main():
 
     (out_dir / "stl_verification_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    c_bot = (0.24, 0.27, 0.33)
-    c_top = (0.31, 0.35, 0.43)
-    c_pcb = (0.07, 0.56, 0.47)
+    c_bot = (0.76, 0.78, 0.82)
+    c_top = (0.90, 0.91, 0.93)
+    c_pcb = (0.09, 0.58, 0.40)
 
     panels = [
         (
-            "① 口袋超薄合盖（被控端 B 面：HDMI + USB-C + 顶置 4 针杜邦口）",
+            "① 被控端 B 面装配实测（HDMI + USB-C 宽口沉台避让 + 局部 ATX 护圈）",
             render_panel(
-                [{"path": files["bottom"], "color_rgb": c_bot}, {"path": files["top"], "color_rgb": c_top}],
-                cam_pos=(78, -112, 62), focal=(0, 0, 8), view_up=(0, 0, 1)
+                [
+                    {"path": files["bottom"], "color_rgb": c_bot},
+                    {"path": files["pcb"], "color_rgb": c_pcb},
+                    {"path": files["top"], "color_rgb": c_top},
+                ],
+                cam_pos=(-10, -112, 26), focal=(-6, -24, 6), view_up=(0, 0, 1)
             ),
         ),
         (
-            "② 宿主机 A 面（USB3 Type-C + 顶部散热栅 + LED/BOOT/RST 孔）",
+            "② 控制端 A 面装配实测（Host USB-C 15×8.1mm 宽口+外沉台直插不顶胶壳）",
             render_panel(
-                [{"path": files["bottom"], "color_rgb": c_bot}, {"path": files["top"], "color_rgb": c_top}],
-                cam_pos=(-84, 110, 62), focal=(0, 0, 8), view_up=(0, 0, 1)
+                [
+                    {"path": files["bottom"], "color_rgb": c_bot},
+                    {"path": files["pcb"], "color_rgb": c_pcb},
+                    {"path": files["top"], "color_rgb": c_top},
+                ],
+                cam_pos=(-18, 112, 24), focal=(-12, 24, 6), view_up=(0, 0, 1)
             ),
         ),
         (
-            "③ 极简两件套爆炸图（下盖 + 64×48mm Rev4 PCB + 顶盖）",
+            "③ 爆炸装配图（上盖 4 根实心圆柱穿过 PCB 孔直插底盖 + 12.2mm 超薄机身）",
             render_panel(
                 [
                     {"path": files["bottom"], "color_rgb": c_bot, "offset": (0, 0, 0)},
-                    {"path": files["pcb"], "color_rgb": c_pcb, "offset": (0, 0, 12)},
-                    {"path": files["top"], "color_rgb": c_top, "offset": (0, 0, 26)},
+                    {"path": files["pcb"], "color_rgb": c_pcb, "offset": (0, 0, 11)},
+                    {"path": files["top"], "color_rgb": c_top, "offset": (0, 0, 24)},
                 ],
-                cam_pos=(102, -134, 92), focal=(0, 0, 20), view_up=(0, 0, 1)
+                cam_pos=(105, -138, 86), focal=(0, 0, 18), view_up=(0, 0, 1)
             ),
         ),
         (
-            "④ 下盖内部俯视（四角 M2.5 三明治螺柱 · 100% 精准对位）",
+            "④ 上盖内部仰视（4 根实心 Ø2.42mm 穿板定位柱 + 4 个 NVMe M2 自攻底孔）",
             render_panel(
-                [{"path": files["bottom"], "color_rgb": (0.29, 0.33, 0.40)}],
-                cam_pos=(0, -20, 145), focal=(0, 0, 6), view_up=(0, 1, 0)
+                [{"path": files["top"], "color_rgb": c_top}],
+                cam_pos=(68, -86, -86), focal=(0, 0, 6), view_up=(0, 0, -1)
+            ),
+        ),
+        (
+            "⑤ 底盖内部俯视（四角 PCB 支撑定位套筒 + 两侧限位导轨）",
+            render_panel(
+                [{"path": files["bottom"], "color_rgb": c_bot}],
+                cam_pos=(0, -36, 138), focal=(0, 0, 2), view_up=(0, 1, 0)
+            ),
+        ),
+        (
+            "⑥ 底盖底面仰视（4 颗 NVMe M2 螺丝沉头孔 Ø5.2mm · 无螺母直拧）",
+            render_panel(
+                [{"path": files["bottom"], "color_rgb": c_bot}],
+                cam_pos=(0, 36, -138), focal=(0, 0, 0), view_up=(0, -1, 0)
             ),
         ),
     ]
 
-    pw, ph = 760, 560
-    pad, header_h, cap_h = 18, 62, 34
-    canvas = Image.new("RGB", (pw * 2 + pad * 3, ph * 2 + cap_h * 2 + pad * 3 + header_h), (11, 14, 20))
+    pw, ph = 720, 500
+    pad, header_h, cap_h = 16, 60, 34
+    canvas = Image.new("RGB", (pw * 3 + pad * 4, ph * 2 + cap_h * 2 + pad * 3 + header_h), (11, 14, 20))
     draw = ImageDraw.Draw(canvas)
     f_title = get_font(22)
-    f_cap = get_font(16)
+    f_cap = get_font(15)
 
     tot_vol = round(report["bottom"]["volume_cm3"] + report["top"]["volume_cm3"], 1)
     tot_g = round(report["bottom"]["est_resin_g"] + report["top"]["est_resin_g"], 1)
     draw.text(
-        (pad, 18),
-        f"OmniKVM-One Rev 4.0 Pocket 超薄两件套外壳（70 × 54 × 15.2 mm · 仅 {tot_vol} cm³ / ~{tot_g}g）",
+        (pad, 16),
+        f"OmniKVM-One Rev 4.1 紧密贴合外壳（75.6 × 51.6 × 12.2 mm · NVMe M2 螺丝直拧 + 穿板圆柱锁死 · {tot_vol} cm³ / ~{tot_g}g）",
         fill=(241, 245, 249),
         font=f_title,
     )
 
     for idx, (label, img) in enumerate(panels):
-        col, row = idx % 2, idx // 2
+        col, row = idx % 3, idx // 3
         x0 = pad + col * (pw + pad)
         y0 = header_h + pad + row * (ph + cap_h + pad)
         draw.rounded_rectangle([x0 - 1, y0 - 1, x0 + pw + 1, y0 + ph + cap_h + 1], radius=10, outline=(45, 55, 72), width=2)
         canvas.paste(img, (x0, y0 + cap_h))
         draw.rectangle([x0, y0, x0 + pw, y0 + cap_h], fill=(22, 27, 36))
-        draw.text((x0 + 12, y0 + 7), label, fill=(226, 232, 240), font=f_cap)
+        draw.text((x0 + 10, y0 + 7), label, fill=(226, 232, 240), font=f_cap)
 
     out_png = out_dir / "omnikvm_rev4_cad_renders.png"
     canvas.save(str(out_png))
-    print(f"Rendered Rev 4.0 Pocket VTK CAD image: {out_png}")
+    print(f"Rendered Rev 4.1 6-panel VTK inspection sheet: {out_png}")
 
 
 if __name__ == "__main__":

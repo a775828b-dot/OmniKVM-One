@@ -138,8 +138,11 @@ public:
             }
         }
 
-        if (capturing_.load() && reader_) {
-            reader_->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, nullptr, nullptr, nullptr);
+        if (capturing_.load()) {
+            std::lock_guard<std::mutex> lk(mf_mtx_);
+            if (capturing_.load() && reader_) {
+                reader_->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, nullptr, nullptr, nullptr);
+            }
         }
         return S_OK;
     }
@@ -158,6 +161,37 @@ public:
             return false;
         }
         return true;
+    }
+
+    // Live switch capture resolution between 1K (1920x1080@60) and 2K (2560x1440@50) without recreating D3D11!
+    bool switch_resolution(uint32_t target_w, uint32_t target_h) {
+        if (switching_.exchange(true)) return false;
+        capturing_.store(false);
+        has_frame_.store(false);
+        {
+            std::lock_guard<std::mutex> lk(mf_mtx_);
+            if (reader_) {
+                reader_->Flush(MF_SOURCE_READER_FIRST_VIDEO_STREAM);
+                reader_->Release();
+                reader_ = nullptr;
+            }
+            if (media_src_) {
+                media_src_->Shutdown();
+                media_src_->Release();
+                media_src_ = nullptr;
+            }
+        }
+        Sleep(60);
+        {
+            std::lock_guard<std::mutex> lk(snap_mtx_);
+            snap_yuy2_.clear();
+        }
+        bool ok = init_media_foundation(target_w, target_h);
+        if (!ok) {
+            status_text_ = "切换分辨率失败";
+        }
+        switching_.store(false);
+        return ok;
     }
 
     void set_top_offset(int px) {
@@ -471,8 +505,10 @@ private:
     }
 
     bool init_media_foundation(uint32_t target_w, uint32_t target_h) {
-        if (FAILED(MFStartup(MF_VERSION))) return false;
-        mf_started_ = true;
+        if (!mf_started_) {
+            if (FAILED(MFStartup(MF_VERSION))) return false;
+            mf_started_ = true;
+        }
 
         IMFAttributes* enumAttr = nullptr;
         IMFActivate** devices = nullptr;
@@ -553,10 +589,11 @@ private:
             MFGetAttributeRatio(mt, MF_MT_FRAME_RATE, &fn, &fd);
             double rfps = fd ? (double(fn) / fd) : 0.0;
 
-            if (sub == MFVideoFormat_YUY2) {
+            if (sub == MFVideoFormat_YUY2 && w <= 2560 && h <= 1600) {
                 int s = 100;
-                if (w == target_w && h == target_h) s += 1000;
+                if (w == target_w && h == target_h) s += 2000;
                 else if (w == 1920 && h == 1080) s += 900;
+                else if (w == 2560 && h == 1440) s += 800;
                 else if (w == 1280 && h == 720) s += 500;
                 s += static_cast<int>(rfps * 2.0);
                 if (s > bestMtScore) {
@@ -584,12 +621,14 @@ private:
             update_viewport_locked();
         }
 
-        capturing_.store(true);
-        fps_start_ = std::chrono::steady_clock::now();
-        fps_frames_ = 0;
-        status_text_ = "YUY2 4:2:2 无损直出";
-
-        hr = reader_->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, nullptr, nullptr, nullptr);
+        {
+            std::lock_guard<std::mutex> lk(mf_mtx_);
+            capturing_.store(true);
+            fps_start_ = std::chrono::steady_clock::now();
+            fps_frames_ = 0;
+            status_text_ = "YUY2 4:2:2 无损直出";
+            hr = reader_->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, nullptr, nullptr, nullptr);
+        }
         return SUCCEEDED(hr);
     }
 
@@ -691,6 +730,7 @@ private:
     ID3D11Texture2D* yuy2_tex_ = nullptr;
     ID3D11ShaderResourceView* yuy2_srv_ = nullptr;
 
+    std::mutex mf_mtx_;
     IMFMediaSource* media_src_ = nullptr;
     IMFSourceReader* reader_ = nullptr;
 
@@ -701,6 +741,7 @@ private:
     std::vector<uint8_t> snap_yuy2_;
 
     std::atomic<bool> capturing_{false};
+    std::atomic<bool> switching_{false};
     std::atomic<bool> has_frame_{false};
     std::atomic<double> fps_{0.0};
     std::atomic<double> gpu_ms_{0.0};
